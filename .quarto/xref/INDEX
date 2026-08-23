@@ -1,38 +1,38 @@
 {
+  "research.qmd": {
+    "research.html": "bdbf8225"
+  },
+  "in_progress/reducible_error.qmd": {
+    "reducible_error.html": "07afed84"
+  },
+  "in_progress/useful.md": {
+    "useful.html": "a31d5f53"
+  },
+  "in_progress/extrascholastic.qmd": {
+    "extrascholastic.html": "57a9106a"
+  },
+  "in_progress/almost_sure.qmd": {
+    "almost_sure.html": "5acace10"
+  },
+  "in_progress/personal_projects.qmd": {
+    "personal_projects.html": "2c503600"
+  },
   "index.qmd": {
-    "index.html": "a98ba512"
+    "index.html": "25c360b9"
   },
-  "about.qmd": {
-    "about.html": "b6ddb32c"
+  "in_progress/technical-writing.qmd": {
+    "technical-writing.html": "d8414269"
   },
-  "notes.md": {
-    "notes.html": "44f021ef"
+  "in_progress/software.qmd": {
+    "software.html": "c09ebcfc"
   },
-  "as.qmd": {
-    "as.html": "815ecc5e"
+  "in_progress/leisure-writing.qmd": {
+    "leisure-writing.html": "7659c114"
   },
-  "swan.qmd": {
-    "swan.html": "abaad980"
+  "in_progress/extracurricular.qmd": {
+    "extracurricular.html": "94c8fb53"
   },
-  "musings.qmd": {
-    "musings.html": "6ee903a9"
-  },
-  "fun.qmd": {
-    "fun.html": "cdb62b7f"
-  },
-  "support/almost_sure.qmd": {
-    "almost_sure.html": "11b705c8"
-  },
-  "support/reducible_error.qmd": {
-    "reducible_error.html": "b84f2572"
-  },
-  "support/extrascholastic.qmd": {
-    "extrascholastic.html": "fe96d48d"
-  },
-  "support/research.qmd": {
-    "research.html": "52b52b78"
-  },
-  "support/personal_projects.qmd": {
-    "personal_projects.html": "f4cbe4f4"
+  "extracurricular.qmd": {
+    "extracurricular.html": "07adca0d"
   }
 }
