@@ -1,0 +1,7 @@
+Here you will have:
+
+The Moving Hand. A blog on things through which I have (some) knowledge through lived experience. 
+Paper summary. 
+Reducible error. More expository.
+Almost sure, a.s.. More technical math blog. 
+Atlas. Just a repository with proofs that come up in the above blogs.

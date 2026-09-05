@@ -7,5 +7,6 @@ requires-python = ">=3.13"
 dependencies = [
     "ipykernel>=7.3.0",
     "jupyter>=1.1.1",
+    "pyaml>=26.7.0",
     "pyyaml>=6.0.3",
 ]
