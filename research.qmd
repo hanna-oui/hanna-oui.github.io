@@ -1,5 +1,5 @@
 
-::: {style="max-width: 550px; margin: 0 auto;"}
+::: {style="max-width: 800px; margin: 0 auto;"}
 
 ::: {.top-nav style="margin-bottom: 1rem;"}
 <span><a href="index.html">home</a></span> \ 

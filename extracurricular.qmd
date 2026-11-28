@@ -1,5 +1,5 @@
 
-::: {style="max-width: 550px; margin: 0 auto;"}
+::: {style="max-width: 800px; margin: 0 auto;"}
 
 ::: {.top-nav}
 <span><a href="index.qmd">home</a></span> 
@@ -39,8 +39,8 @@ def dict_list(items, title):
     # Wrap title and items in spans with distinct font sizes
     return (
         f"<p style='margin-bottom: 0.5rem;'>"
-        f"<span style='font-size: 0.9em; '>{title}:</span> "
-        f"<span style='font-size: 0.85em;'>{{{inline_links}}}</span>"
+        f"<span style='font-size: 1em; '>{title}:</span> "
+        f"<span style='font-size: 0.95em;'>{{{inline_links}}}</span>"
         f"</p>"
     )
 
@@ -72,8 +72,9 @@ HTML(output)
 #| echo: false
 
 pgh_shops = (
-    {"name": "KLVN Coffee Lab", "url":"https://maps.app.goo.gl/ZKjb3TNvAzMtL3Qg8", "notes": "The Mescalero is very good."},
+    {"name": "Delanie's", "url":"https://maps.app.goo.gl/otZNbkC4ztKS32pT9", "notes": ""}, 
     {"name": "Mechanic Coffee", "url": "https://maps.app.goo.gl/5Dtpatv1K6Ap1bMVA", "notes": "Try their single-origin espresso."},
+    {"name": "KLVN Coffee Lab :(", "url":"https://maps.app.goo.gl/ZKjb3TNvAzMtL3Qg8", "notes": "The Mescalero is very good."},
     {"name": "Creative Chem Co", "url": "https://maps.app.goo.gl/h6SG1WGjVZiW6d4bA", "notes": "Really unique interior design."},
     {"name": "Pre Amp Coffee Studio",  "url":"https://maps.app.goo.gl/9MPCTBBuveXsGuaU8", "notes" : "Fancy espresso equipment."}, 
     {"name": "Sidecar Coffee", "url":"https://maps.app.goo.gl/vovFaofNFtEGFwkN6", "notes":""},
@@ -145,9 +146,12 @@ def race_table(races):
         </tr>"""
     return f"""
 <style>
-  table td:nth-child(2) {{ width: 320px; white-space: nowrap; }}
+  .race-table, .race-table td, .race-table th {{
+    font-size: 13px !important;
+  }}
+  .race-table td:nth-child(2) {{ width: 320px; white-space: nowrap; }}
 </style>
-<table>
+<table class="race-table">
   <thead>
     <tr>
       <th>#</th><th>Race</th><th>Date</th><th>Time</th>
@@ -166,6 +170,14 @@ races = (
 
 HTML(race_table(races))
 ```
+
+<div style="margin-top: 2rem;"></div>
+<div style="font-size: 1.15rem; ">Writing</div>
+
+[[Reflections]: IP Paris M1 Applied Math and Statistics Program](moving_hand/Reflections-applied-math-m1.md)
+
+[[Trip Notes]: Tokyo x Seoul, October 2026](moving_hand/Trip-notes-tokyo-seoul.md)
+
 
 :::
 
