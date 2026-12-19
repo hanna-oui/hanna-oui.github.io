@@ -1,5 +1,12 @@
-.DS_Store
-/.quarto/
-
 # personal/fun
 in_progress/
+notes/
+media/
+data/
+
+# extra
+.DS_Store
+_environment
+#/
+_site/
+.quarto/

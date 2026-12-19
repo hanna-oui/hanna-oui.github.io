@@ -1,0 +1,1 @@
+Personal website, built with ease thanks to [Quarto Websites](https://quarto.org/docs/websites/).

@@ -71,7 +71,7 @@ def tabbed(groups, headers=("#", "")):
     )
     return f'<div class="tabs-wrap"><div class="tabs">{tabs}</div>{panels}</div>'
 
-# Switches tabs (output once, at the end of the page, with PAGER_JS).
+# Switches tabs (output once, by the last cell on the page, with PAGER_JS).
 TABS_JS = """<script>
 document.querySelectorAll('.tabs-wrap').forEach(function (wrap) {
   wrap.querySelectorAll('.tab').forEach(function (tab) {
@@ -111,21 +111,30 @@ HTML(coffee_output)
 
 
 
-
+<!--
 <div class="section-title">Long runs</div>
 ```{python}
 #| echo: false
 races = json.load(open("data/races.json"))["races"]
 
 HTML(mini_table(
-    ["Race", "Date", "Time"],
+    ["", "Date", "Time"],
     [[link(r["name"], r.get("url", "")), escape(r.get("date", "")), escape(r.get("time", ""))] for r in races],
-) + PAGER_JS + TABS_JS)
+))
 ```
+-->
 
 <div style="margin-top: 2rem;"></div>
 <div class="section-title">Writing</div>
 
+[[Trip Notes]: Tokyo x Seoul, October 2026](writing/trip-notes_tokyo-seoul.md)
+
 [[Reflections]: IP Paris M1 Applied Math and Statistics Program](writing/reflections_applied-math-m1.md)
 
-[[Trip Notes]: Tokyo x Seoul, October 2026](writing/trip-notes_tokyo-seoul.md)
+
+
+```{python}
+#| echo: false
+# Makes the tabs and ‹ › buttons work. Keep this cell last and outside any <!-- comment -->.
+HTML(PAGER_JS + TABS_JS)
+```

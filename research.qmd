@@ -30,7 +30,8 @@ def badge(b):
 def entry(p):
     title = p["title"] if p["title"].endswith(("?", "!", ".")) else p["title"] + "."
     links = " ".join(f'<a href="{l["url"]}" class="paper">[{l["label"]}]</a>' for l in p["links"])
-    lines = [f"*{title}* {authors(p['authors'])}. {p['year']}. {links}"]
+    journal = f"{p['journal']}. " if p.get("journal") else ""
+    lines = [f"*{title}* {authors(p['authors'])}. {p['year']}. {journal}{links}"]
     lines += [p["note"]] if p.get("note") else []
     lines += [badge(b) for b in p.get("badges", [])]
     return " <br>\n".join(lines) + "\n"

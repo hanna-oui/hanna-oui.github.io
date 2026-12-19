@@ -8,6 +8,8 @@
 ::: {style="text-align: justify;"}
 I am a second-year Statistics PhD student at <a href="https://www.cmu.edu/dietrich/statistics-datascience/index.html" class="paper">Carnegie Mellon University</a>. 
 
+At the moment, my research is focused on time-series foundation models (evaluation \& post-training).
+
 Before grad school, I spent two formative years at the <a href="https://www.newyorkfed.org/research" class="paper">Federal Reserve Bank of New York</a> as a Senior Research Analyst in the Financial Intermediation group.
 
 <!--
@@ -26,11 +28,14 @@ I can be contacted via <a href="mailto:ozh@stat.cmu.edu" class="paper">e-mail</a
 
 
 
-
+-->
+<!--
 ::: {style="text-align: left; max-width: 640px; margin: 0 auto;"}
 <div class="profile-wrap">
-  <img src="media/profile_pic.png" class="profile-pic">
-  <div class="caption">Photo taken from the bleacher seats in the <a href="https://www.hikethenwine.com/wp-content/uploads/2017/06/DNM_5971.jpg" class="paper">best stadium in the MLB.</a></div>
+  <img src="media/raouché.jpg" class="raouché">
+  <div class="caption">Beirut, Lebanon.</a></div>
 </div>
 :::
 -->
+
+E-mail: $\texttt{ozh@stat.cmu.edu}$

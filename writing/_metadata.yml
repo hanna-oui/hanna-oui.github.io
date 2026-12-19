@@ -1,3 +1,5 @@
 # Settings applied to every post in writing/
 # Keeps posts centered in the same column as other pages, even with a table of contents.
 body-classes: fullcontent
+# "home" link at the top of every post.
+include-before-body: _post-nav.html
