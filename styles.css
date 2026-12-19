@@ -1,12 +1,82 @@
-/* css styles */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
 
-
-
-.star {
-  font-size: 0.5em;   /* try 0.7–0.9 depending on taste */
-  position: relative;
-  top: -2px;           /* keep your alignment tweak */
+/* ------------------------------------------------------------------
+   One font, three sizes. Change these to restyle every page.
+   (Page width is set once in _quarto.yml: grid > body-width.)
+   ------------------------------------------------------------------ */
+:root {
+  --font: "Newsreader", Georgia, serif;   /* was: system-ui, -apple-system, sans-serif */
+  --fs-large: 1.75rem;   /* your name, post titles */
+  --fs-medium: 1.35rem;  /* section headings */
+  --fs-small: 1rem;      /* everything else */
 }
+
+body, h1, h2, h3, h4, h5, h6, .title, button {
+  font-family: var(--font);
+}
+
+body {
+  background-color: #ffffff;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+}
+
+h1, .title, .page-title { font-size: var(--fs-large) !important; font-weight: normal; }
+h2, h3, h4, h5, h6, .section-title { font-size: var(--fs-medium) !important; }
+table, th, td, .table, .small, small, figcaption, .footnotes, .caption, .photo-caption,
+.quarto-title-meta, .quarto-title-meta-heading, .quarto-title-meta-contents, #TOC, .top-nav {
+  font-size: var(--fs-small) !important;
+}
+
+.page-title { margin: 1rem 0 0.8rem; pointer-events: none; }
+.section-title { font-weight: 500; margin-top: 1rem; margin-bottom: 0.2rem; }
+
+/* Numbered coffee-shop lists */
+/* Minimal tables (coffee shops, races) */
+.mt { margin: 0 0 0.5rem; font-variant-numeric: tabular-nums; }
+.mt-title { margin-bottom: 0.4rem; font-weight: 600; color: #111; letter-spacing: 0.01em; }
+.mt-head, .mt-row { display: grid; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid #eee; }
+.mt-cols-1 .mt-head, .mt-cols-1 .mt-row { grid-template-columns: 1fr; }
+.mt-cols-2 .mt-head, .mt-cols-2 .mt-row { grid-template-columns: 1.5rem 1fr; }
+.mt-cols-4 .mt-head, .mt-cols-4 .mt-row { grid-template-columns: 1.5rem 1fr 6rem 4.5rem; }
+.mt-cols-3 .mt-head, .mt-cols-3 .mt-row { grid-template-columns: 1fr 6rem 4.5rem; }
+.mt-head { color: #999; }
+.mt-cols-2 .mt-row span:first-child, .mt-cols-4 .mt-row span:first-child { color: #999; }
+.mt-row a { color: inherit; text-decoration: none; }
+.mt-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mt-pager { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; color: #999; }
+.mt-pager button { border: 0; background: none; padding: 0 0.25rem; color: #333; cursor: pointer; font-size: inherit; }
+.mt-pager button:disabled { color: #ccc; cursor: default; }
+
+/* Tabs (cool media, coffee shops) */
+.tabs { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+.tab {
+  border: 0; background: none; padding: 0.4rem 0; margin-bottom: -1px;
+  color: #999; font-size: inherit; cursor: pointer;
+  border-bottom: 1.5px solid transparent; transition: color 0.15s;
+}
+.tab:hover { color: #333; }
+.tab.active { color: #111; font-weight: 600; border-bottom-color: #111; }
+.tab-panel { animation: tab-in 0.25s ease; }
+@keyframes tab-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Photos in posts: always fit the page width ---------- */
+figure { margin: 0 auto 1.5rem; text-align: left; }
+figure img, main.content p > img {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  margin: 0 auto;
+}
+figcaption { margin-top: 0.5rem; }
+.photo-pair, .photo-pair p { display: flex; gap: 2%; margin-bottom: 0.5rem; }
+.photo-pair p { margin: 0; width: 100%; }
+.photo-pair img { display: block; width: 49%; height: 200px; object-fit: cover; margin: 0; }
+
+
+
+
+
 
 
 /*
@@ -43,8 +113,9 @@ a.paper {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;   /* increase this */
-  font-size: 1.0rem;
 }
+
+.top-nav p { display: flex; gap: 1rem; margin: 0; }
 
 .top-nav a {
   color: #2f3437;
@@ -68,7 +139,6 @@ a.paper {
 }
 
 .caption {
-  font-size: 0.75rem;
   color: #666;
   margin-top: 0.35rem;
   margin-bottom: 1rem;
@@ -76,7 +146,7 @@ a.paper {
   line-height: 1.3;
 }
 
-.photo-caption { font-size: 0.85rem; color: #999; margin-top: 0.25rem; }
+.photo-caption { color: #999; margin-top: 0.25rem; }
 
 .photo {
   width: 45%;
@@ -85,13 +155,13 @@ a.paper {
 }
 
 
-body {
-  background-color: #ffffff;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-}
+
 
 .tight-text p {
   line-height: 1.4;
   margin-bottom: 0.75em;
 }
+/* Badges used in research.qmd (set "style" in data/papers.json) */
+.red-star { color: #121212; }
+.red-star::before { content: "★ "; }
+

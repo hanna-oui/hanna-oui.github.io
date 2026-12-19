@@ -1,26 +1,59 @@
 
-::: {style="max-width: 800px; margin: 0 auto;"}
 
 ::: {.top-nav style="margin-bottom: 1rem;"}
 <span><a href="index.html">home</a></span> \ 
 :::
 
-Research I contributed to in a past life as an economics pre-doc. <a href="https://scholar.google.com/citations?user=0h5UWs8AAAAJ&hl=en&oi=ao" class="paper">[Google Scholar]</a>
-
-
 <!---
 Should you find any errors in my work, or more pleasantly, would like to collaborate, feel free to leave me an e-mail at.
 -->
-<h3 style="font-size: 18px; margin-bottom: 0.2rem; margin-top: 1rem;">Publications</h3>
-*Drivers of Dollar Share in Foreign Exchange Reserves.* Linda S. Goldberg and Oliver Hannaoui. 2026. <a href="https://www.nber.org/system/files/working_papers/w34888/w34888.pdf" class="paper">[NBER]</a> <br>
-<span style="color: #f50b0b;">$\star$ Media: </span> \ \ [ <img src="/media/logo/ft.png" height="18"> ](https://www.ft.com/content/be345914-7b4b-4264-bcbd-6e5e33b798c7) \ • \ [<img src="/media/logo/wsj.jpg" height="18.5">](https://deloitte.wsj.com/cfo/fresh-support-for-the-dollar-as-global-currency-79db250b) \ • \ [<img src="/media/logo/reuters.png" height="17">](https://www.reuters.com/markets/currencies/demise-dollars-fx-reserve-omnipotence-greatly-exaggerated-mcgeever-2024-06-06/) <br>
+```{python}
+#| echo: false
+# Entries come from data/papers.json. Text fields accept markdown.
+# Badge looks (e.g. "red-star") are defined in styles.css.
+import json
 
-<h3 style="font-size: 18px; margin-bottom: 0.2rem; margin-top: 1rem;">Academic Blogs</h3>
-<div class="blogs" style="line-height: 1.5;">
-<p>*The dollar's status through the lens of foreign exchange reserves.* Linda S. Goldberg and Oliver Hannaoui. 2026. <a href="https://cepr.org/voxeu/columns/dollars-status-through-lens-foreign-exchange-reserves" class="paper">[VoxEU CEPR]</a></p>
-<p>*What Do Climate Risk Indices Measure?*  Oliver Hannaoui and Hyeyoon Jung. 2024. <a href="https://libertystreeteconomics.newyorkfed.org/2024/10/what-do-climate-risk-indices-measure/" class="paper">[Liberty Street Economics]</a></p>
-<p>*Taking Stock: Dollar Assets, Gold, and Official Foreign Exchange Reserves.* Patrick Douglass, Linda S. Goldberg, and Oliver Hannaoui. 2024. <a href="https://libertystreeteconomics.newyorkfed.org/2024/05/taking-stock-dollar-assets-gold-and-official-foreign-exchange-reserves/" class="paper">[Liberty Street Economics]</a></p>
-<p>*Flood Risk and Firm Location Decisions in the Fed's Second District.*  Oliver Hannaoui, Hyeyoon Jung, João AC Santos, and Lee Seltzer. 2023. <a href="https://libertystreeteconomics.newyorkfed.org/2023/11/flood-risk-and-firm-location-decisions-in-the-feds-second-district/" class="paper">[Liberty Street Economics]</a></p>
-</div>
+ME = "Oliver Hannaoui"  # bolded in every author list
+papers = json.load(open("data/papers.json"))
 
+def authors(names):
+    names = [f"**{n}**" if n == ME else n for n in names]
+    return " and ".join(names) if len(names) <= 2 else ", ".join(names[:-1]) + ", and " + names[-1]
+
+def badge(b):
+    out = f'[]{{.{b["style"]}}}'
+    if b.get("logos"):
+        out += " \\ \\ " + " \\ • \\ ".join(
+            f'[<img src="{m["logo"]}" height="{m.get("height", 18)}">]({m["url"]})' for m in b["logos"])
+    return out
+
+def entry(p):
+    title = p["title"] if p["title"].endswith(("?", "!", ".")) else p["title"] + "."
+    links = " ".join(f'<a href="{l["url"]}" class="paper">[{l["label"]}]</a>' for l in p["links"])
+    lines = [f"*{title}* {authors(p['authors'])}. {p['year']}. {links}"]
+    lines += [p["note"]] if p.get("note") else []
+    lines += [badge(b) for b in p.get("badges", [])]
+    return " <br>\n".join(lines) + "\n"
+```
+
+<h4 class="section-title">Publications</h4>
+```{python}
+#| echo: false
+#| output: asis
+for p in papers["publications"]:
+    print(entry(p))
+```
+
+<h4 class="section-title small-heading">Academic Blogs</h4>
+::: {.blogs style="line-height: 1.5;"}
+```{python}
+#| echo: false
+#| output: asis
+for p in papers["blogs"]:
+    print(entry(p) + "\n")
+```
 :::
+
+<!---
+<a href="https://scholar.google.com/citations?user=0h5UWs8AAAAJ&hl=en&oi=ao" class="paper">[Google Scholar]</a>
+-->

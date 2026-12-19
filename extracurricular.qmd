@@ -1,5 +1,4 @@
 
-::: {style="max-width: 800px; margin: 0 auto;"}
 
 ::: {.top-nav}
 <span><a href="index.qmd">home</a></span> 
@@ -12,173 +11,121 @@ I like to keep track of the hobbies I keep outside of school, so presenting them
 <div style="margin-top: 2rem;"></div>
 <img src="media/raouché.jpg" class="photo">
 <p class="photo-caption">Raoché. Beirut, Lebanon.</p>
--->
 
-<div style="font-size: 1.15rem;">Cool media</div>
+
+<div class="section-title">Cool media</div>
 <div style="margin-top: 0.5rem;"></div>
 ```{python}
 #| echo: false
 from IPython.display import HTML
+import json
+from html import escape
 
-def dict_list(items, title):
-    links = []
-    for item in items:
-        name = item.get('name', '')
-        url = item.get('url', '')
-        notes = item.get('notes', '')
-        
-        # Add notes as a hover tooltip if they exist
-        title_attr = f' title="{notes}"' if notes else ''
-        
-        if url:
-            links.append(f'<a href="{url}" target="_blank"{title_attr}>{name}</a>')
-        else:
-            links.append(name)
-            
-    inline_links = ", ".join(links)
-    # Wrap title and items in spans with distinct font sizes
+PAGE_SIZE = 5  # rows shown at a time
+
+def link(text, url):
+    return f'<a href="{escape(url)}" target="_blank">{escape(text)}</a>' if url else escape(text)
+
+def mini_table(headers, rows, title="", show_head=True):
+    """Minimal table: headers is a list of column names, rows a list of cell-HTML lists."""
+    cols = len(headers)
+    head = f'<div class="mt-head">{"".join(f"<span>{h}</span>" for h in headers)}</div>' if show_head else ""
+    body = "".join(f'<div class="mt-row">' + "".join(f"<span>{c}</span>" for c in r) + "</div>" for r in rows)
+    pager = (
+        '<div class="mt-pager"><button class="mt-prev" aria-label="Previous">&lsaquo;</button>'
+        '<button class="mt-next" aria-label="Next">&rsaquo;</button></div>'
+        if len(rows) > PAGE_SIZE else ""
+    )
+    title_html = f'<div class="mt-title">{escape(title)}</div>' if title else ""
     return (
-        f"<p style='margin-bottom: 0.5rem;'>"
-        f"<span style='font-size: 1em; '>{title}:</span> "
-        f"<span style='font-size: 0.95em;'>{{{inline_links}}}</span>"
-        f"</p>"
+        f'<div class="mt mt-cols-{cols}" data-page-size="{PAGE_SIZE}">{title_html}'
+        f'{head}{body}{pager}</div>'
     )
 
-blogs = (
-    {"name": "Francis Bach", "url": "https://francisbach.com"},
-    {"name": "Keep the gradient flowing", "url": "https://fa.bianp.net"},
-    {"name": "Gregory Gundersen", "url": "https://gregorygundersen.com/"},
-    {"name": "econometrics.blog", "url": "https://www.econometrics.blog/"},
-)
+# Shows PAGE_SIZE rows per table, with ‹ › buttons.
+PAGER_JS = """<script>
+document.querySelectorAll('.mt').forEach(function (t) {
+  var rows = t.querySelectorAll('.mt-row'), size = +t.dataset.pageSize, page = 0;
+  var pages = Math.ceil(rows.length / size);
+  var prev = t.querySelector('.mt-prev'), next = t.querySelector('.mt-next');
+  function show() {
+    rows.forEach(function (r, i) { r.style.display = (i >= page * size && i < (page + 1) * size) ? '' : 'none'; });
+    if (!prev) return;
+    prev.disabled = page === 0; next.disabled = page === pages - 1;
+  }
+  if (prev) { prev.onclick = function () { page--; show(); }; next.onclick = function () { page++; show(); }; }
+  show();
+});
+</script>"""
 
-podcasts = (
-  {"name": "The Thesis Review", "url": "https://open.spotify.com/show/0iWtGUWGbFBRixMOqYHAUQ"},
-  {"name" : "The Peterman Pod", "url" : "https://open.spotify.com/show/0MX9PyeCzDhdlyRv6slwIX"}, 
-  {"name" : "inControl", "url" : "https://open.spotify.com/show/7dZvt77XNtHxyrFqM8YTwf"}, 
-  {"name" : "Signals and Threads", "url" : "https://open.spotify.com/show/3ig6FgIbASpqJbc9chD2CI"}, 
-  {"name" : "Subject to", "url" : "https://open.spotify.com/show/2aicKZBwHWGDNCPTb46VWP"},
-)
+def tabbed(groups, headers=("#", "")):
+    """groups: list of (tab label, rows). One minimal table per tab, shown one at a time."""
+    tabs = "".join(
+        f'<button class="tab{" active" if i == 0 else ""}" data-tab="{i}">{escape(label)}</button>'
+        for i, (label, _) in enumerate(groups)
+    )
+    panels = "".join(
+        f'<div class="tab-panel" data-tab="{i}"{"" if i == 0 else " hidden"}>'
+        + mini_table(list(headers), rows, show_head=False) + "</div>"
+        for i, (_, rows) in enumerate(groups)
+    )
+    return f'<div class="tabs-wrap"><div class="tabs">{tabs}</div>{panels}</div>'
 
-output = dict_list(blogs, title='Blogs') + dict_list(podcasts, title='Podcasts')
-HTML(output)
+# Switches tabs (output once, at the end of the page, with PAGER_JS).
+TABS_JS = """<script>
+document.querySelectorAll('.tabs-wrap').forEach(function (wrap) {
+  wrap.querySelectorAll('.tab').forEach(function (tab) {
+    tab.onclick = function () {
+      wrap.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('active', t === tab); });
+      wrap.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = p.dataset.tab !== tab.dataset.tab; });
+    };
+  });
+});
+</script>"""
+
+media = json.load(open("data/media.json"))
+# Not ranked: no numbers, sorted alphabetically.
+HTML(tabbed([
+    (sec["title"], [[link(i["name"], i.get("url", ""))] for i in sorted(sec["items"], key=lambda i: i["name"].lower())])
+    for sec in media["sections"]
+], headers=("",)))
 ```
-
+-->
 <div style="margin-top: 2rem;"></div>
 
-<div style="font-size: 1.15rem;">Nice coffee shops</div>
-<div style="margin-top: 0.5rem;"></div>
+<div class="section-title">Nice coffee shops</div>
+
 
 ```{python}
 #| echo: false
 
-pgh_shops = (
-    {"name": "Delanie's", "url":"https://maps.app.goo.gl/otZNbkC4ztKS32pT9", "notes": ""}, 
-    {"name": "Mechanic Coffee", "url": "https://maps.app.goo.gl/5Dtpatv1K6Ap1bMVA", "notes": "Try their single-origin espresso."},
-    {"name": "KLVN Coffee Lab :(", "url":"https://maps.app.goo.gl/ZKjb3TNvAzMtL3Qg8", "notes": "The Mescalero is very good."},
-    {"name": "Creative Chem Co", "url": "https://maps.app.goo.gl/h6SG1WGjVZiW6d4bA", "notes": "Really unique interior design."},
-    {"name": "Pre Amp Coffee Studio",  "url":"https://maps.app.goo.gl/9MPCTBBuveXsGuaU8", "notes" : "Fancy espresso equipment."}, 
-    {"name": "Sidecar Coffee", "url":"https://maps.app.goo.gl/vovFaofNFtEGFwkN6", "notes":""},
-    {"name": "Shibam Coffee",  "url":"https://maps.app.goo.gl/jPvWAaXbsdAymeQd9", "notes" : "They have great hours (7am-11pm everyday). "},
-    {"name": "Commonplace Coffee", "url": "https://maps.app.goo.gl/S5QAMShLk8gH1LLS7",  "notes": "Favorite roaster in Pgh."}, 
-    {"name":"YINZ Coffee", "url":"https://maps.app.goo.gl/a3wVJ8Wu8gMwY4S3A", "notes":""}, 
-    {"name" : "Centred Coffee", "url":"https://maps.app.goo.gl/cT25FY85vzsyZFBd8", "notes": ""}, 
-    {"name":"Redstart Roasters", "url":"https://maps.app.goo.gl/5xMbTpUWbiobEEt88", "notes":""}, 
-    {"name": "The Coffee Tree Roasters", "url":"https://maps.app.goo.gl/CTcioHVnjehHN4zP7", "notes":""},
-    {"name" : "Afters Cafe", "url" : "https://maps.app.goo.gl/8eYj4UjpLyiWgiFK9", "notes": ""}
-)
+coffee = json.load(open("data/coffee.json"))
 
-paris_shops = (
-  {"name": "Terres de Cafe", "url":"https://maps.app.goo.gl/f6dUMkuFzPeGWCxN7", "notes" : "Really, really high quality coffee."}, 
-  {"name" : "Noir", "url":"https://maps.app.goo.gl/gK6nFEZoBuPxbjMaA", "notes" : "Very very good coffee as well - I wish the seating was as functional as it is aesthetic."},
-  {"name": "Dose", "url":"https://maps.app.goo.gl/tq9uv8kkqqJRxVHY8", "notes" : "Nice spot to go hang out at for Sunday brunch."},
-  {"name": "Araku", "url":"https://maps.app.goo.gl/ouZgMnKCtzxJn3CV8",  "notes": "Most of my visits were on coffee breaks from the adjacent BSG library."},
-  {"name": "Aura", "url":"https://maps.app.goo.gl/AJxSdaZfNCv35KoC9", "notes": "Feels like you're working out of a café in Newport Beach."}
-)
-
-ny_shops = (
-  {"name": "Voyager Espresso", "url" : "https://maps.app.goo.gl/mqKw2SP9znawLEtk6", "notes": "Cool owners and great coffee."},
-  {"name": "Ninth street espresso", "url":"https://maps.app.goo.gl/qC8FtjjK3BGdBysv6", "notes": "Only place I have had genuinely bad experiences with the service. But the coffee and location are top notch."},
-  {"name" : "Thayer", "url":"https://maps.app.goo.gl/VPbxa1eUZz8K1pJp6", "notes": "Favorite place to work out of in East Village. The honey-nut cheerio latte is good."}, 
-  {"name" : "Blue Bottle", "url":"https://maps.app.goo.gl/KFTf79qMEDWyhghZ6", "notes": "Facing directly across the NYSE."}, 
-  {"name" : "Black Fox", "url":"https://maps.app.goo.gl/PYU1Ea4nHG1QmAaa6", "notes": "Vry pricey, but the quality is undeniable."}, 
-  {"name" : "Suited", "url": "https://maps.app.goo.gl/UvEb5djt2wwPLaRE7", "notes": "Nice location (holding the fact that it is in FiDi constant)."},
-  {"name": "Elsewhere Espresso.", "url" : "https://maps.app.goo.gl/bcbNLvJcTQcAr7DAA", "notes": "Cozy and underrated weekend spot."}
-)
-
-sf_shops = (
-  {"name":"Cafe Réveille", "url" : "https://maps.app.goo.gl/5h7C3PyEEA566Lb7A", "notes" : "Favorite WFH spot in Russian Hill."}, 
-  {"name" : "Equator Coffee", "url" : "https://maps.app.goo.gl/zCPFGCwKygPgiEcD7", "notes" : "Nice post-run coffee spot on the Marina."},
-  {"name": "Rooted Coffee", "url" : "https://maps.app.goo.gl/x3JbE2sxw1ji2W7C7", "notes": "Go to spot in Walnut Creek."}, 
-  {"name" : "Caffè Strada", "url":"https://maps.app.goo.gl/qjhF5hDrACtK6o87A", "notes":"Classic."},
-  {"name" : "Tellus Coffee", "url" : "https://maps.app.goo.gl/GfViuq76BvF7kbzB8", "notes" : "Lovely seating area in the back."}, 
-  {"name" : "Blue Bottle Coffee", "url" : "https://maps.app.goo.gl/gX9aooFsHtQneQEC7", "notes" : "Another Bay Area classic."},
-  {"name" : "1951 Coffee Company", "url" : "https://maps.app.goo.gl/UYTzQw9UikzmgKM8A", "notes" : "Great mission."},
-)
-
-coffee_output = (
-    dict_list(pgh_shops, title='Pittsburgh') + 
-    dict_list(paris_shops, title='Paris') + 
-    dict_list(ny_shops, title='New York') + 
-    dict_list(sf_shops, title='San Francisco Bay Area')
-)
+coffee_output = tabbed([
+    (c["city"], [[str(n), link(shop["name"], shop.get("url", ""))] for n, shop in enumerate(c["shops"], 1)])
+    for c in coffee["cities"]
+])
 
 HTML(coffee_output)
 ```
 
 
-<div style="margin-top: 2rem;"></div>
 
-<div style="font-size: 1.15rem; ">Long runs</div>
+
+<div class="section-title">Long runs</div>
 ```{python}
 #| echo: false
-def race_table(races):
-    rows = ""
-    for i, r in enumerate(races, 1):
-        name = r.get('name', '')
-        url = r.get('url', '')
-        name_cell = f'<a href="{url}" target="_blank">{name}</a>' if url else name
-        rows += f"""
-        <tr>
-          <td>{i}</td>
-          <td>{name_cell}</td>
-          <td>{r.get('date', '')}</td>
-          <td>{r.get('time', '')}</td>
-        </tr>"""
-    return f"""
-<style>
-  .race-table, .race-table td, .race-table th {{
-    font-size: 13px !important;
-  }}
-  .race-table td:nth-child(2) {{ width: 320px; white-space: nowrap; }}
-</style>
-<table class="race-table">
-  <thead>
-    <tr>
-      <th>#</th><th>Race</th><th>Date</th><th>Time</th>
-    </tr>
-  </thead>
-  <tbody>{rows}
-  </tbody>
-</table>"""
+races = json.load(open("data/races.json"))["races"]
 
-races = (
-    {"name": "DICK'S Sporting Goods Pittsburgh Marathon", "url": "https://results.raceroster.com/v3/events/3m45g2s35y7abrk5/race/261999?filter_search=", "date": "05/02/2026", "time": "3:28:24"},
-    {"name": "NYCRUNS Brooklyn Half Marathon", "url": "https://nycruns.com/race-results?race=nycruns-brooklyn-half-marathon-2024", "date": "04/28/2024", "time": "1:27:45"},
-    {"name": "Jersey City Half Marathon", "url": "https://d368g9lw5ileu7.cloudfront.net/races/results_osz5bbuox42mt7rkyk0awiyrron.html", "date": "04/14/2024", "time": "1:28:53"},
-    {"name": "Davis Stampede Half Marathon", "url": "https://results.changeofpace.com/gSearch.aspx?CId=16356&S=oliver%20hannaoui", "date": "02/03/2020", "time": "1:26:24"},
-)
-
-HTML(race_table(races))
+HTML(mini_table(
+    ["Race", "Date", "Time"],
+    [[link(r["name"], r.get("url", "")), escape(r.get("date", "")), escape(r.get("time", ""))] for r in races],
+) + PAGER_JS + TABS_JS)
 ```
 
 <div style="margin-top: 2rem;"></div>
-<div style="font-size: 1.15rem; ">Writing</div>
+<div class="section-title">Writing</div>
 
-[[Reflections]: IP Paris M1 Applied Math and Statistics Program](moving_hand/Reflections-applied-math-m1.md)
+[[Reflections]: IP Paris M1 Applied Math and Statistics Program](writing/reflections_applied-math-m1.md)
 
-[[Trip Notes]: Tokyo x Seoul, October 2026](moving_hand/Trip-notes-tokyo-seoul.md)
-
-
-:::
-
-
+[[Trip Notes]: Tokyo x Seoul, October 2026](writing/trip-notes_tokyo-seoul.md)

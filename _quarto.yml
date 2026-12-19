@@ -10,7 +10,9 @@ format:
     theme:
       light: [cosmo, brand]
     css: styles.css
-    max-width: 700px
+    # One page width for every page (blog posts included).
+    grid:
+      body-width: 600px
 
 
 
