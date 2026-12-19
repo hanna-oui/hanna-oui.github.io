@@ -56,11 +56,18 @@
     "text": "Footnotes\n\n\nI was thus part of the second cohort of the program.↩︎\nIndeed, I have been approached by a few prospective students, via LinkedIn, who have asked me several questions about the program. I try and address many of these questions here.↩︎\nETH Zurich’s MS in Statistics is another one that comes to mind.↩︎\nInstitut Polytechnique de Paris is a consortium of top French engineering schools which. As of writing, it also includes: École nationale des ponts et chaussées (ENPC), ENSTA Paris, ENSAE Paris, Télécom Paris, and Télécom SudParis. This delineation is rather confusing for outsiders (with confusion being a common sentiment with respect to the French university system). The effort was introduced in 2019 and appears to have been driven by a desire to widen international recognition of French universities and to pool the strengths of these engineering schools.↩︎\nUpon first moving for the program, I would get many questions from friends in the US asking me: “how is living in Paris?”. Given that I was initially based in Palaiseau, I gave the same cookie-cutter answer that I hadn’t gotten the chance to see much of Paris as the school is located in the suburbs.↩︎\nMy initial plan was to get a PhD in Economics / Finance - my first two years post bachelor were spent in an Economics pre-doctoral program where the nature of my work was mostly computational and applied. The decision to apply to graduate school in Statistics came due to a change of heart just a few months before the Economics PhD application deadline.↩︎\nSmaller stations in Palaiseau like Palaiseau - Villebon get skipped on the weekends and are not always part of express routes to Paris like the Massy-Palaiseau station is. Further, it is sometimes skipped on later routes.↩︎\nWhile ECLA’s address is technically in Palaiseau, all your time will be spent in Massy.↩︎\nA must-hit study spot while in Paris is the Bibliothèque Sainte-Geneviève, situated in the Jardin du Luxembourg area of Paris 5e.↩︎\nIn the spirit of brevity and to not make this into a post reviewing Parisian neighborhoods I’ll keep my commentary on the 17th short. In my view, it is an extremely underrated neighborhood filled with amazing restaurants, bakeries, and bars. The Batignolles is a beautiful park one has immediate access to as well. The demographic skews more young professionals in my view.↩︎\nI was surprised to find out Kalman filters have been around since the 1960s.↩︎\nSome of these include Master year 2 in Data Science; Mathematical Modelling; Statistics, Finance and Actuarial Science; Probability and Finance; Optimization.↩︎"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
+    "objectID": "notes/useful.html",
+    "href": "notes/useful.html",
     "title": "ozh",
     "section": "",
-    "text": "research extracurricular\n\n\nOliver Hannaoui\n\n\nI am a second-year Statistics PhD student at Carnegie Mellon University.\nBefore grad school, I spent two formative years at the Federal Reserve Bank of New York as a Senior Research Analyst in the Financial Intermediation group."
+    "text": "To view the current md file you are on run\nquarto preview\nTo deploy to github run\nquarto publish gh-pages\nSometimes, there is stale cached output:\nquarto render --cache-refresh\nrm -rf _freeze/ .quarto/\nThen try,\nrm -rf _site/\nquarto render\nOr perhaps,\nrm -rf _site docs\nquarto render\nquarto publish gh-pages\nSometimes, you have to nuke and"
+  },
+  {
+    "objectID": "extracurricular.html",
+    "href": "extracurricular.html",
+    "title": "ozh",
+    "section": "",
+    "text": "home\n\n\n\n\n\n\nNice coffee shops\n\n\n\nPittsburghParisNew YorkSan Francisco Bay Area1L.V. Coffee Project2Delanie's3Mechanic Coffee4KLVN Coffee Lab5Constellation Coffee6Creative Chem Co7Pre Amp Coffee Studio8Sidecar Coffee9Shibam Coffee10Commonplace Coffee11YINZ Coffee12Centred Coffee13Redstart Roasters14The Coffee Tree Roasters15Afters Cafe‹›1Terres de Cafe2Noir3Dose4Araku5Aura1Voyager Espresso2Ninth street espresso3Thayer4Blue Bottle5Black Fox6Suited7Elsewhere Espresso.‹›1Cafe Réveille2Equator Coffee3Rooted Coffee4Caffè Strada5Tellus Coffee6Blue Bottle Coffee71951 Coffee Company‹›\n\n\n\n\n\n\n\nWriting\n\n[Trip Notes]: Tokyo x Seoul, October 2026\n[Reflections]: IP Paris M1 Applied Math and Statistics Program"
   },
   {
     "objectID": "research.html",
@@ -70,11 +77,11 @@
     "text": "home  \n\n\n\nPublications\n\nDrivers of Dollar Share in Foreign Exchange Reserves. Linda S. Goldberg and Oliver Hannaoui. 2026. [NBER]       •    •  \n\nAcademic Blogs\n\n\nThe dollar’s status through the lens of foreign exchange reserves. Linda S. Goldberg and Oliver Hannaoui. 2026. [VoxEU CEPR]\nWhat Do Climate Risk Indices Measure? Oliver Hannaoui and Hyeyoon Jung. 2024. [Liberty Street Economics]\nTaking Stock: Dollar Assets, Gold, and Official Foreign Exchange Reserves. Patrick Douglass, Linda S. Goldberg, and Oliver Hannaoui. 2024. [Liberty Street Economics]\nFlood Risk and Firm Location Decisions in the Fed’s Second District. Oliver Hannaoui, Hyeyoon Jung, João AC Santos, and Lee Seltzer. 2023. [Liberty Street Economics]"
   },
   {
-    "objectID": "extracurricular.html",
-    "href": "extracurricular.html",
+    "objectID": "index.html",
+    "href": "index.html",
     "title": "ozh",
     "section": "",
-    "text": "home\n\n\n\n\n\n\nNice coffee shops\n\n\n\nPittsburghParisNew YorkSan Francisco Bay Area1L.V. Coffee Project2Delanie's3Mechanic Coffee4KLVN Coffee Lab :(5Constellation Coffee6Creative Chem Co7Pre Amp Coffee Studio8Sidecar Coffee9Shibam Coffee10Commonplace Coffee11YINZ Coffee12Centred Coffee13Redstart Roasters14The Coffee Tree Roasters15Afters Cafe‹›1Terres de Cafe2Noir3Dose4Araku5Aura1Voyager Espresso2Ninth street espresso3Thayer4Blue Bottle5Black Fox6Suited7Elsewhere Espresso.‹›1Cafe Réveille2Equator Coffee3Rooted Coffee4Caffè Strada5Tellus Coffee6Blue Bottle Coffee71951 Coffee Company‹›\n\n\n\n\n\n\n\nWriting\n\n[Trip Notes]: Tokyo x Seoul, October 2026\n[Reflections]: IP Paris M1 Applied Math and Statistics Program"
+    "text": "research extracurricular\n\n\nOliver Hannaoui\n\n\nI am a second-year Statistics PhD student at Carnegie Mellon University.\nBefore grad school, I spent two formative years at the Federal Reserve Bank of New York as a Senior Research Analyst in the Financial Intermediation group.\n\n\n\n\nE-mail: \\(\\texttt{ozh@stat.cmu.edu}\\)"
   },
   {
     "objectID": "writing/trip-notes_tokyo-seoul.html",
