@@ -10,3 +10,5 @@ _environment
 #/
 _site/
 .quarto/
+
+/.quarto/
