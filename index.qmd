@@ -24,18 +24,18 @@ I can be contacted via <a href="mailto:ozh@stat.cmu.edu" class="paper">e-mail</a
 -->
 <!--
 I can be contacted via <a href="mailto:ozh@stat.cmu.edu" class="paper">e-mail</a> or <a href="https://www.linkedin.com/in/oliver-hannaoui/" class="paper">LinkedIn </a>.
-:::
+
 
 
 
 -->
 <!--
-::: {style="text-align: left; max-width: 640px; margin: 0 auto;"}
+ {style="text-align: left; max-width: 640px; margin: 0 auto;"}
 <div class="profile-wrap">
   <img src="media/raouché.jpg" class="raouché">
   <div class="caption">Beirut, Lebanon.</a></div>
 </div>
-:::
+
 -->
 
 E-mail: $\texttt{ozh@stat.cmu.edu}$
