@@ -40,8 +40,6 @@ table, th, td, .table, .small, small, figcaption, .footnotes, .caption, .photo-c
 .mt-cols-2 .mt-head, .mt-cols-2 .mt-row { grid-template-columns: 1.5rem 1fr; }
 .mt-cols-4 .mt-head, .mt-cols-4 .mt-row { grid-template-columns: 1.5rem 1fr 6rem 4.5rem; }
 .mt-cols-3 .mt-head, .mt-cols-3 .mt-row { grid-template-columns: 1fr 6rem 4.5rem; }
-.mt-food .mt-head, .mt-food .mt-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 2fr); }
-.mt-food .mt-head span, .mt-food .mt-row span { overflow-wrap: anywhere; }
 .mt-head { color: #999; }
 .mt-cols-2 .mt-row span:first-child, .mt-cols-4 .mt-row span:first-child { color: #999; }
 .mt-row a { color: inherit; text-decoration: none; }
@@ -49,11 +47,6 @@ table, th, td, .table, .small, small, figcaption, .footnotes, .caption, .photo-c
 .mt-pager { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; color: #999; }
 .mt-pager button { border: 0; background: none; padding: 0 0.25rem; color: #333; cursor: pointer; font-size: inherit; }
 .mt-pager button:disabled { color: #ccc; cursor: default; }
-.food-filters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1rem; margin-bottom: 0.5rem; }
-.food-filters details { position: relative; }
-.food-filters summary { cursor: pointer; }
-.food-filter-options { position: absolute; z-index: 1; display: grid; gap: 0.25rem; min-width: 10rem; max-height: 15rem; overflow: auto; padding: 0.6rem; border: 1px solid #eee; background: #fff; box-shadow: 0 2px 8px #0001; }
-.food-filters button { border: 0; background: none; padding: 0; color: #777; cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Tabs (cool media, coffee shops) */
 .tabs { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 0.5rem; border-bottom: 1px solid #eee; }
