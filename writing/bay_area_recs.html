@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
@@ -67,6 +67,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -112,37 +115,34 @@ ul.task-list li input[type="checkbox"] {
 <p><em>Last updated</em>: 12-26-2026</p>
 <p>This list is a culmination of my dining experiences growing up in the Bay Area, though much of the ‘data’ was collected since high school.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p>I have intentionally avoided looking at my logs on Beli or Google Maps so that the following list encompasses the truly ‘memorable’ spots.</p>
-<p><strong>Running List</strong>:</p>
-<ul>
-<li><p>[Mexican; SF] El Farolito. My favorite Mexican restaurant by a wide margin.</p></li>
-<li><p>[Burger; Berkeley] Bongo Burger.</p></li>
-<li><p>[Chinese; SF] Dragon Beaux.</p></li>
-<li><p>[Pizza; Berkeley] Emilia’s Pizzeria. Underrated.</p></li>
-<li><p>[Pizza; Berkeley] Sliver’s.</p></li>
-<li><p>[Pizza; Berkeley] Cheeseboard.</p></li>
-<li><p>[Pizza; Oakland] June’s.</p></li>
-<li><p>[Pizza; SF] Golden Boy. The clam and garlic is a personal favorite.</p></li>
-<li><p>[Pizza/Italian; SF] Flour+Water.</p></li>
-<li><p>[Pizza/Italian; Walnut Creek] Montesacro.</p></li>
-<li><p>[Tapas; SF] Picaro.</p></li>
-<li><p>[Tapas; SF] Coqueta.</p></li>
-<li><p>[Mediterranean; Oakland] Shawarmaji. As close to an authentic shawarma as I’ve had in CA.</p></li>
-<li><p>[Mediterranean; SF] Beit Rima. In particular, the halloumi and zhaatar bread.</p></li>
-<li><p>[French; SF] Zazie. Great Sunday brunch spot.</p></li>
-<li><p>[Pricey; SF] Cotogna</p></li>
-<li><p>[Pricey; SF] Dalida</p></li>
-<li><p>[Coffee; SF] Café Reveille. Polk street location.</p></li>
-<li><p>[Coffee; SF] Saint Frank. Also Polk street.</p></li>
-<li><p>[Coffee; Walnut Creek] Rooted. Very good coffee. Their chocolate chip cookie is a family favorite.</p></li>
-<li><p>[Brewery; Oakland] Drake’s Dealership.</p></li>
-<li><p>[Brewery; Walnut Creek] Calicraft Brewing Company.</p></li>
-<li><p>[Chocolate; SF] Dandelion. Bonus points for being the <a href="https://x.com/paularambles/status/2079316428730319043">testing grounds of Physical Intelligence’s new robots</a>.</p></li>
-<li><p>[Chocolate; Walnut Creek] L’Aderach. I have found Dubai chocolate to be disappointing more times than not, but they make it really well.</p></li>
-<li><p>[Chocolate; Berkeley] Casa de Chocolates. Their frozen hot chocolate is a personal favorite.</p></li>
-<li><p>[Yogurt; Berkeley] Yogurt Park. A classic.</p></li>
-<li><p>[Bakery; Berkeley] La Fournée. Better than any bakery I ever had in the 1yr+ I’ve spent in Paris.</p></li>
-<li><p>[Bakery; Berkeley] Tartine Manufactory.</p></li>
-</ul>
+<p><strong>Running List</strong></p>
+<div id="33552f14" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="food-filters" data-food-filters=""><details data-filter-name="location"><summary>Location</summary><div class="food-filter-options"><label><input type="checkbox" value="Berkeley"> Berkeley</label><label><input type="checkbox" value="Oakland"> Oakland</label><label><input type="checkbox" value="SF"> SF</label><label><input type="checkbox" value="Walnut Creek"> Walnut Creek</label></div></details><details data-filter-name="type"><summary>Type</summary><div class="food-filter-options"><label><input type="checkbox" value="Bakery"> Bakery</label><label><input type="checkbox" value="Brewery"> Brewery</label><label><input type="checkbox" value="Burger"> Burger</label><label><input type="checkbox" value="Chinese"> Chinese</label><label><input type="checkbox" value="Chocolate"> Chocolate</label><label><input type="checkbox" value="Coffee"> Coffee</label><label><input type="checkbox" value="French"> French</label><label><input type="checkbox" value="Italian"> Italian</label><label><input type="checkbox" value="Mediterranean"> Mediterranean</label><label><input type="checkbox" value="Mexican"> Mexican</label><label><input type="checkbox" value="Pizza"> Pizza</label><label><input type="checkbox" value="Pricey"> Pricey</label><label><input type="checkbox" value="Tapas"> Tapas</label><label><input type="checkbox" value="Yogurt"> Yogurt</label></div></details><button type="button" data-clear-filters="">Clear filters</button></div><div class="mt mt-food" data-food-table=""><div class="mt-head"><span>Establishment</span><span>Location</span><span>Type</span><span>Notes</span></div><div class="mt-row" data-location="SF" data-types="[&quot;Mexican&quot;]"><span>El Farolito</span><span>SF</span><span>Mexican</span><span>My favorite Mexican restaurant by a wide margin.</span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Burger&quot;]"><span>Bongo Burger</span><span>Berkeley</span><span>Burger</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Chinese&quot;]"><span>Dragon Beaux</span><span>SF</span><span>Chinese</span><span></span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Pizza&quot;]"><span>Emilia's Pizzeria</span><span>Berkeley</span><span>Pizza</span><span>Underrated.</span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Pizza&quot;]"><span>Sliver's</span><span>Berkeley</span><span>Pizza</span><span></span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Pizza&quot;]"><span>Cheeseboard</span><span>Berkeley</span><span>Pizza</span><span></span></div><div class="mt-row" data-location="Oakland" data-types="[&quot;Pizza&quot;]"><span>June's</span><span>Oakland</span><span>Pizza</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Pizza&quot;]"><span>Golden Boy</span><span>SF</span><span>Pizza</span><span>The clam and garlic pizza is good.</span></div><div class="mt-row" data-location="SF" data-types="[&quot;Pizza&quot;, &quot;Italian&quot;]"><span>Flour+Water</span><span>SF</span><span>Pizza, Italian</span><span></span></div><div class="mt-row" data-location="Walnut Creek" data-types="[&quot;Pizza&quot;, &quot;Italian&quot;]"><span>Montesacro</span><span>Walnut Creek</span><span>Pizza, Italian</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Tapas&quot;]"><span>Picaro</span><span>SF</span><span>Tapas</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Tapas&quot;]"><span>Coqueta</span><span>SF</span><span>Tapas</span><span></span></div><div class="mt-row" data-location="Oakland" data-types="[&quot;Mediterranean&quot;]"><span>Shawarmaji</span><span>Oakland</span><span>Mediterranean</span><span>Best shawarma I've had in CA.</span></div><div class="mt-row" data-location="SF" data-types="[&quot;Mediterranean&quot;]"><span>Beit Rima</span><span>SF</span><span>Mediterranean</span><span>In particular, the halloumi and zhaatar bread.</span></div><div class="mt-row" data-location="SF" data-types="[&quot;French&quot;]"><span>Zazie</span><span>SF</span><span>French</span><span>Great brunch spot.</span></div><div class="mt-row" data-location="SF" data-types="[&quot;Pricey&quot;]"><span>Cotogna</span><span>SF</span><span>Pricey</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Pricey&quot;]"><span>Dalida</span><span>SF</span><span>Pricey</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Coffee&quot;]"><span>Café Reveille</span><span>SF</span><span>Coffee</span><span>Polk street location.</span></div><div class="mt-row" data-location="SF" data-types="[&quot;Coffee&quot;]"><span>Saint Frank</span><span>SF</span><span>Coffee</span><span></span></div><div class="mt-row" data-location="Walnut Creek" data-types="[&quot;Coffee&quot;]"><span>Rooted</span><span>Walnut Creek</span><span>Coffee</span><span>Their chocolate chip cookie is a family favorite.</span></div><div class="mt-row" data-location="Oakland" data-types="[&quot;Brewery&quot;]"><span>Drake's Dealership</span><span>Oakland</span><span>Brewery</span><span></span></div><div class="mt-row" data-location="Walnut Creek" data-types="[&quot;Brewery&quot;]"><span>Calicraft Brewing Company</span><span>Walnut Creek</span><span>Brewery</span><span></span></div><div class="mt-row" data-location="SF" data-types="[&quot;Chocolate&quot;]"><span>Dandelion</span><span>SF</span><span>Chocolate</span><span>Bonus points for being the <a href="https://x.com/paularambles/status/2079316428730319043" target="_blank" rel="noopener">testing grounds of Physical Intelligence's new robots</a>.</span></div><div class="mt-row" data-location="Walnut Creek" data-types="[&quot;Chocolate&quot;]"><span>L'Aderach</span><span>Walnut Creek</span><span>Chocolate</span><span>They make a great Dubai chocolate.</span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Chocolate&quot;]"><span>Casa de Chocolates</span><span>Berkeley</span><span>Chocolate</span><span>I really like their frozen hot chocolate.</span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Yogurt&quot;]"><span>Yogurt Park</span><span>Berkeley</span><span>Yogurt</span><span>A classic.</span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Bakery&quot;]"><span>La Fournée</span><span>Berkeley</span><span>Bakery</span><span>Better than any bakery I ever had when I lived in France.</span></div><div class="mt-row" data-location="Berkeley" data-types="[&quot;Bakery&quot;]"><span>Tartine Manufactory</span><span>Berkeley</span><span>Bakery</span><span></span></div></div><script>
+document.querySelectorAll('[data-food-filters]').forEach(function (filters) {
+  var table = filters.nextElementSibling;
+  if (!table || !table.matches('[data-food-table]')) return;
+  var rows = Array.from(table.querySelectorAll('.mt-row'));
+  function update() {
+    var locations = Array.from(filters.querySelectorAll('[data-filter-name="location"] input:checked'), function (input) { return input.value; });
+    var types = Array.from(filters.querySelectorAll('[data-filter-name="type"] input:checked'), function (input) { return input.value; });
+    rows.forEach(function (row) {
+      var rowTypes = JSON.parse(row.dataset.types);
+      var locationMatches = locations.length === 0 || locations.includes(row.dataset.location);
+      var typeMatches = types.length === 0 || types.some(function (type) { return rowTypes.includes(type); });
+      row.style.display = locationMatches && typeMatches ? '' : 'none';
+    });
+  }
+  filters.addEventListener('change', update);
+  filters.querySelector('[data-clear-filters]').addEventListener('click', function () {
+    filters.querySelectorAll('input[type="checkbox"]').forEach(function (input) { input.checked = false; });
+    update();
+  });
+  update();
+});
+</script>
+</div>
+</div>
 
 
 
