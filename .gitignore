@@ -2,7 +2,8 @@
 in_progress/
 notes/
 media/
-data/
+data/*
+!data/bay_area_food.json
 
 # extra
 .DS_Store

@@ -127,7 +127,7 @@ HTML(mini_table(
 <div style="margin-top: 2rem;"></div>
 <div class="section-title">Writing</div>
 
-[[List]: Favorite Bay Area Food Establishments](writing/bay_area_recs.md)
+[[List]: Favorite Bay Area Food Establishments](writing/bay_area_recs.qmd)
 
 [[Trip Notes]: Tokyo x Seoul, October 2026](writing/trip-notes_tokyo-seoul.md)
 
